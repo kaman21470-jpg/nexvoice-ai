@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d19">
 <title>NexVoice AI - Voice Studio</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#080d19;color:#f4f7ff;font-family:Arial,sans-serif}
@@ -16,7 +17,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .profile{background:#172338;border-radius:50%;padding:12px;color:#46d9ff}
 .layout{display:grid;grid-template-columns:220px 1fr;gap:22px}
 .sidebar,.panel{background:#101a2b;border:1px solid #203149;border-radius:18px;padding:18px}
-.sidebar button{width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#aab8cf;text-align:left;font-size:15px}
+.sidebar button{width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#aab8cf;text-align:left;font-size:15px;cursor:pointer}
 .sidebar button.active,.sidebar button:hover{background:#183b53;color:#46d9ff}
 .content h1{font-size:28px;margin-bottom:9px}
 .sub{color:#8d9cb3;margin-bottom:24px}
@@ -30,6 +31,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
 .symbol{font-size:27px;color:#49d9ff}
 button.primary{background:#22c8ed;color:#061321;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:14px}
 button.secondary{background:#203149;color:#46d9ff;border:1px solid #35516e;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;margin:14px 0 0 8px}
+button:disabled{opacity:.5;cursor:not-allowed}
 input,textarea,select{width:100%;padding:14px;margin:10px 0;background:#091322;border:1px solid #30425a;border-radius:10px;color:white}
 textarea{min-height:120px;resize:vertical}
 .page{display:none}
@@ -40,6 +42,8 @@ textarea{min-height:120px;resize:vertical}
 small{color:#91a3bc}
 .notice{color:#8ea6c0;font-size:12px;margin-top:14px;line-height:1.5}
 .result{white-space:pre-wrap;overflow-wrap:anywhere;background:#091322;border:1px solid #30425a;border-radius:10px;padding:12px;margin-top:12px;color:#b9eaff;font-size:13px;min-height:40px}
+audio{width:100%;margin-top:15px}
+.download{display:inline-block;margin-top:14px;background:#183b53;color:#46d9ff;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
 @media(max-width:650px){
 .layout{display:block}.sidebar{display:none}
 .app{padding:16px 14px 85px}
@@ -49,14 +53,17 @@ small{color:#91a3bc}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
+
 <body>
 <div class="app">
+
 <header>
 <div class="logo">NexVoice <span>AI</span></div>
 <div class="profile">NV</div>
 </header>
 
 <div class="layout">
+
 <nav class="sidebar">
 <button class="active" onclick="showPage('home',this)">⌂ Home</button>
 <button onclick="showPage('tts',this)">✎ Text to Speech</button>
@@ -71,11 +78,13 @@ small{color:#91a3bc}
 <section class="page active" id="home">
 <h1>Welcome to NexVoice AI</h1>
 <p class="sub">Your personal AI Voice Studio</p>
+
 <div class="hero">
 <h2>Give Life to Your Words</h2>
-<p>Create audio from text and explore AI voice technology.</p>
+<p>Create real audio from text using NexVoice AI.</p>
 <button class="primary" onclick="showPage('tts')">Create Voice →</button>
 </div>
+
 <div class="grid">
 <div class="card"><div class="symbol">♫</div><h3>Text to Speech</h3><p>Convert written text into speech.</p></div>
 <div class="card"><div class="symbol">◉</div><h3>Voice Studio</h3><p>Explore consent-based voice cloning.</p></div>
@@ -86,40 +95,51 @@ small{color:#91a3bc}
 
 <section class="page" id="tts">
 <h1>Text to Speech</h1>
-<p class="sub">Turn your text into a voice experience.</p>
+<p class="sub">Generate real AI speech with NexVoice AI.</p>
+
 <div class="panel">
+
 <label>Enter your text</label>
-<textarea id="textInput" placeholder="Type something you want to convert into speech..."></textarea>
+<textarea id="textInput" maxlength="500" placeholder="Type something you want to convert into speech..."></textarea>
+<small id="charCount">0 / 500 characters</small>
 
 <label>Select Language</label>
 <select id="language">
-<option>English</option>
-<option>Hindi</option>
+<option value="en">English</option>
+<option value="hi">Hindi</option>
 </select>
 
-<label>Voice Style</label>
+<label>Voice Model</label>
 <select id="voiceStyle">
-<option>Natural</option>
-<option>Friendly</option>
-<option>Professional</option>
+<option value="Natural">Natural</option>
 </select>
 
-<button class="primary" onclick="speakText()">▶ Preview Voice</button>
-<button class="secondary" onclick="sendToBackend()">Send to NexVoice Backend</button>
+<button class="primary" id="generateBtn" onclick="generateVoice()">Generate AI Voice</button>
 
-<p class="notice" id="ttsStatus">Browser voice preview only. AI generation is not connected yet.</p>
-<div class="result" id="backendResult">Backend response will appear here.</div>
+<button class="secondary" onclick="speakText()">Browser Preview</button>
+
+<p class="notice" id="ttsStatus">Ready to generate AI voice.</p>
+
+<div id="audioSection" style="display:none">
+<h3 style="margin-top:20px">Generated Audio</h3>
+<audio id="audioPlayer" controls></audio>
+<a id="downloadLink" class="download" download="nexvoice_audio.wav">Download WAV Audio</a>
+</div>
+
+<div class="result" id="backendResult">Your generation status will appear here.</div>
+
+<p class="notice">Hindi model: Pratham Medium. English model: John Medium. Voice Style selection is currently a placeholder; the selected model determines the actual voice.</p>
+
 </div>
 </section>
 
 <section class="page" id="library">
 <h1>Voice Library</h1>
-<p class="sub">Your voice collection</p>
+<p class="sub">Available AI voice models</p>
 <div class="panel">
-<div class="voice"><div><b>Nova</b><br><small>Natural · English</small></div><span>♫</span></div>
-<div class="voice"><div><b>Aarav</b><br><small>Friendly · Hindi</small></div><span>♫</span></div>
-<div class="voice"><div><b>Sky</b><br><small>Professional · English</small></div><span>♫</span></div>
-<p class="notice">Sample UI profiles. Real AI voices will be connected later.</p>
+<div class="voice"><div><b>Pratham</b><br><small>Hindi · Medium</small></div><span>♫</span></div>
+<div class="voice"><div><b>John</b><br><small>English · Medium</small></div><span>♫</span></div>
+<p class="notice">These are the two connected Piper voice models.</p>
 </div>
 </section>
 
@@ -133,8 +153,8 @@ small{color:#91a3bc}
 <input type="text" placeholder="Project name">
 <label>Voice recording file</label>
 <input type="file" accept="audio/*">
-<button class="primary" onclick="document.getElementById('cloneStatus').innerText='Design demo only. Voice AI is not connected yet.'">Create Project</button>
-<p class="notice" id="cloneStatus">No audio is uploaded or processed in this prototype.</p>
+<button class="primary" onclick="document.getElementById('cloneStatus').innerText='Voice cloning backend is not connected yet.'">Create Project</button>
+<p class="notice" id="cloneStatus">Voice cloning is not connected yet.</p>
 </div>
 </section>
 
@@ -143,8 +163,8 @@ small{color:#91a3bc}
 <p class="sub">Your workspace</p>
 <div class="panel">
 <div class="symbol">▣</div>
-<h3>No projects yet</h3>
-<p class="sub">Your created audio projects will appear here after backend integration.</p>
+<h3>Generated audio</h3>
+<p class="sub">Download your generated WAV files from the Text to Speech page. Project history and cloud saving are not connected yet.</p>
 </div>
 </section>
 
@@ -154,7 +174,8 @@ small{color:#91a3bc}
 <div class="panel">
 <div class="voice"><b>App Name</b><span>NexVoice AI</span></div>
 <div class="voice"><b>Theme</b><span>Dark</span></div>
-<div class="voice"><b>Version</b><span>1.0 UI</span></div>
+<div class="voice"><b>Version</b><span>1.1</span></div>
+<div class="voice"><b>Backend</b><span>Render API</span></div>
 </div>
 </section>
 
@@ -173,71 +194,148 @@ small{color:#91a3bc}
 <script>
 const API_URL = "https://nexvoice-ai.onrender.com";
 
+let currentAudioURL = null;
+
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- window.scrollTo(0,0);
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+
+if(button)button.classList.add('active');
+
+window.scrollTo(0,0);
 }
+
+document.getElementById('textInput').addEventListener('input',function(){
+document.getElementById('charCount').innerText=this.value.length+' / 500 characters';
+});
 
 function speakText(){
- const text=document.getElementById('textInput').value.trim();
- const status=document.getElementById('ttsStatus');
+const text=document.getElementById('textInput').value.trim();
+const status=document.getElementById('ttsStatus');
 
- if(!text){
-  status.innerText='Please enter some text first.';
-  return;
- }
-
- if(!('speechSynthesis' in window)){
-  status.innerText='Speech preview is not supported in this browser.';
-  return;
- }
-
- speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- const lang=document.getElementById('language').value;
- utterance.lang=lang==='Hindi'?'hi-IN':'en-US';
- utterance.rate=1;
- speechSynthesis.speak(utterance);
- status.innerText='Playing browser speech preview. This is not AI voice generation.';
+if(!text){
+status.innerText='Please enter some text first.';
+return;
 }
 
-async function sendToBackend(){
- const text=document.getElementById('textInput').value.trim();
- const status=document.getElementById('ttsStatus');
- const result=document.getElementById('backendResult');
-
- if(!text){
-  status.innerText='Please enter some text first.';
-  return;
- }
-
- status.innerText='Sending text to NexVoice AI Backend...';
- result.innerText='Waiting for backend response...';
-
- try{
-  const response=await fetch(API_URL+'/text',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({text:text})
-  });
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error || 'Backend request failed');
-  }
-
-  status.innerText='Successfully connected to NexVoice AI Backend!';
-  result.innerText=JSON.stringify(data,null,2);
-
- }catch(error){
-  status.innerText='Backend connection failed. Please try again.';
-  result.innerText=error.message;
- }
+if(!('speechSynthesis' in window)){
+status.innerText='Browser preview is not supported.';
+return;
 }
+
+speechSynthesis.cancel();
+
+const utterance=new SpeechSynthesisUtterance(text);
+const lang=document.getElementById('language').value;
+
+utterance.lang=lang==='hi'?'hi-IN':'en-US';
+
+speechSynthesis.speak(utterance);
+
+status.innerText='Playing browser preview. This is not the generated Piper AI voice.';
+}
+
+async function generateVoice(){
+
+const text=document.getElementById('textInput').value.trim();
+const language=document.getElementById('language').value;
+
+const status=document.getElementById('ttsStatus');
+const result=document.getElementById('backendResult');
+const button=document.getElementById('generateBtn');
+
+const audioSection=document.getElementById('audioSection');
+const audioPlayer=document.getElementById('audioPlayer');
+const downloadLink=document.getElementById('downloadLink');
+
+if(!text){
+status.innerText='Please enter some text first.';
+return;
+}
+
+if(text.length>500){
+status.innerText='Maximum 500 characters allowed.';
+return;
+}
+
+button.disabled=true;
+button.innerText='Generating...';
+
+status.innerText='Connecting to NexVoice AI...';
+result.innerText='Generating your audio. Please wait.';
+audioSection.style.display='none';
+
+try{
+
+const response=await fetch(API_URL+'/generate',{
+method:'POST',
+headers:{
+'Content-Type':'application/json'
+},
+body:JSON.stringify({
+text:text,
+language:language
+})
+});
+
+if(!response.ok){
+
+let errorMessage='Audio generation failed.';
+
+try{
+const data=await response.json();
+errorMessage=data.Message || data.Detail || data.message || errorMessage;
+}catch(e){}
+
+throw new Error(errorMessage);
+}
+
+const contentType=response.headers.get('content-type') || '';
+
+if(!contentType.includes('audio/wav') && !contentType.includes('audio/x-wav')){
+throw new Error('Backend did not return a WAV audio file.');
+}
+
+const audioBlob=await response.blob();
+
+if(audioBlob.size===0){
+throw new Error('Generated audio file is empty.');
+}
+
+if(currentAudioURL){
+URL.revokeObjectURL(currentAudioURL);
+}
+
+currentAudioURL=URL.createObjectURL(audioBlob);
+
+audioPlayer.src=currentAudioURL;
+downloadLink.href=currentAudioURL;
+
+downloadLink.download=language==='hi'?'nexvoice_hindi.wav':'nexvoice_english.wav';
+
+audioSection.style.display='block';
+
+status.innerText='AI Voice Generated Successfully!';
+result.innerText='Success!\nLanguage: '+(language==='hi'?'Hindi':'English')+'\nAudio Size: '+(audioBlob.size/1024).toFixed(2)+' KB\nFormat: WAV';
+
+}catch(error){
+
+status.innerText='Voice generation failed.';
+result.innerText='Error: '+error.message;
+
+}finally{
+
+button.disabled=false;
+button.innerText='Generate AI Voice';
+
+}
+
+}
+
 </script>
+
 </body>
 </html>
+
