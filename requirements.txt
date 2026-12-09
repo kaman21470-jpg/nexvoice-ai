@@ -1,3 +1,6 @@
+
 Flask
 flask-cors
 gunicorn
+piper-tts==1.9.0
+
