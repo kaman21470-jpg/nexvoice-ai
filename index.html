@@ -9,52 +9,221 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d19;color:#f4f7ff;font-family:Arial,sans-serif}
+
+body{
+ background:#080d19;
+ color:#f4f7ff;
+ font-family:Arial,sans-serif;
+}
+
 .app{max-width:1100px;margin:auto;padding:20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 0 25px}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 0 25px;
+}
+
 .logo{font-size:25px;font-weight:800;color:#46d9ff}
 .logo span{color:white}
-.profile{background:#172338;border-radius:50%;padding:12px;color:#46d9ff}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}
-.sidebar,.panel{background:#101a2b;border:1px solid #203149;border-radius:18px;padding:18px}
-.sidebar button{width:100%;padding:14px;margin:5px 0;border:0;border-radius:10px;background:transparent;color:#aab8cf;text-align:left;font-size:15px;cursor:pointer}
-.sidebar button.active,.sidebar button:hover{background:#183b53;color:#46d9ff}
+
+.profile{
+ background:#172338;
+ border-radius:50%;
+ padding:12px;
+ color:#46d9ff;
+}
+
+.layout{
+ display:grid;
+ grid-template-columns:220px 1fr;
+ gap:22px;
+}
+
+.sidebar,.panel{
+ background:#101a2b;
+ border:1px solid #203149;
+ border-radius:18px;
+ padding:18px;
+}
+
+.sidebar button{
+ width:100%;
+ padding:14px;
+ margin:5px 0;
+ border:0;
+ border-radius:10px;
+ background:transparent;
+ color:#aab8cf;
+ text-align:left;
+ font-size:15px;
+ cursor:pointer;
+}
+
+.sidebar button.active,
+.sidebar button:hover{
+ background:#183b53;
+ color:#46d9ff;
+}
+
 .content h1{font-size:28px;margin-bottom:9px}
 .sub{color:#8d9cb3;margin-bottom:24px}
-.hero{padding:24px;border-radius:18px;background:linear-gradient(120deg,#123c58,#18264b);margin-bottom:22px}
+
+.hero{
+ padding:24px;
+ border-radius:18px;
+ background:linear-gradient(120deg,#123c58,#18264b);
+ margin-bottom:22px;
+}
+
 .hero h2{font-size:23px;margin-bottom:10px}
 .hero p{color:#c2d9eb;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:18px 0}
-.card{background:#111e31;border:1px solid #263c55;border-radius:15px;padding:18px}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin:18px 0;
+}
+
+.card{
+ background:#111e31;
+ border:1px solid #263c55;
+ border-radius:15px;
+ padding:18px;
+}
+
 .card h3{margin:12px 0 7px}
 .card p{color:#91a3bc;font-size:13px;line-height:1.5}
+
 .symbol{font-size:27px;color:#49d9ff}
-button.primary{background:#22c8ed;color:#061321;border:0;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;margin-top:14px}
-button.secondary{background:#203149;color:#46d9ff;border:1px solid #35516e;border-radius:10px;padding:13px 18px;font-weight:bold;cursor:pointer;margin:14px 0 0 8px}
+
+button.primary{
+ background:#22c8ed;
+ color:#061321;
+ border:0;
+ border-radius:10px;
+ padding:13px 18px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:14px;
+}
+
+button.secondary{
+ background:#203149;
+ color:#46d9ff;
+ border:1px solid #35516e;
+ border-radius:10px;
+ padding:13px 18px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:14px 0 0 8px;
+}
+
 button:disabled{opacity:.5;cursor:not-allowed}
-input,textarea,select{width:100%;padding:14px;margin:10px 0;background:#091322;border:1px solid #30425a;border-radius:10px;color:white}
+
+input,textarea,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ background:#091322;
+ border:1px solid #30425a;
+ border-radius:10px;
+ color:white;
+}
+
 textarea{min-height:120px;resize:vertical}
+
 .page{display:none}
 .page.active{display:block}
-.voice{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #26384e}
-.bottom{display:none;position:fixed;bottom:0;left:0;right:0;background:#101a2b;padding:10px;justify-content:space-around;border-top:1px solid #263149}
-.bottom button{color:#a8c2d8;background:none;border:0;padding:8px}
-small{color:#91a3bc}
-.notice{color:#8ea6c0;font-size:12px;margin-top:14px;line-height:1.5}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#091322;border:1px solid #30425a;border-radius:10px;padding:12px;margin-top:12px;color:#b9eaff;font-size:13px;min-height:40px}
-audio{width:100%;margin-top:15px}
-.download{display:inline-block;margin-top:14px;background:#183b53;color:#46d9ff;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:bold}
-@media(max-width:650px){
-.layout{display:block}.sidebar{display:none}
-.app{padding:16px 14px 85px}
-.bottom{display:flex}.grid{grid-template-columns:1fr 1fr;gap:10px}
-.card{padding:14px}.content h1{font-size:24px}
+
+.voice{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:15px 0;
+ border-bottom:1px solid #26384e;
 }
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+.bottom{
+ display:none;
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#101a2b;
+ padding:10px;
+ justify-content:space-around;
+ border-top:1px solid #263149;
+}
+
+.bottom button{
+ color:#a8c2d8;
+ background:none;
+ border:0;
+ padding:8px;
+}
+
+small{color:#91a3bc}
+
+.notice{
+ color:#8ea6c0;
+ font-size:12px;
+ margin-top:14px;
+ line-height:1.5;
+}
+
+.result{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ background:#091322;
+ border:1px solid #30425a;
+ border-radius:10px;
+ padding:12px;
+ margin-top:12px;
+ color:#b9eaff;
+ font-size:13px;
+ min-height:40px;
+}
+
+audio{
+ width:100%;
+ margin-top:15px;
+}
+
+.download{
+ display:block;
+ width:100%;
+ background:#22c8ed;
+ color:#061321;
+ border:0;
+ border-radius:10px;
+ padding:15px;
+ margin-top:14px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+
+@media(max-width:650px){
+ .layout{display:block}
+ .sidebar{display:none}
+ .app{padding:16px 14px 85px}
+ .bottom{display:flex}
+ .grid{grid-template-columns:1fr 1fr;gap:10px}
+ .card{padding:14px}
+ .content h1{font-size:24px}
+}
+
+@media(max-width:380px){
+ .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
 <header>
@@ -76,107 +245,198 @@ audio{width:100%;margin-top:15px}
 <main class="content">
 
 <section class="page active" id="home">
+
 <h1>Welcome to NexVoice AI</h1>
 <p class="sub">Your personal AI Voice Studio</p>
 
 <div class="hero">
 <h2>Give Life to Your Words</h2>
 <p>Create real audio from text using NexVoice AI.</p>
-<button class="primary" onclick="showPage('tts')">Create Voice →</button>
+<button class="primary" onclick="showPage('tts')">
+Create Voice →
+</button>
 </div>
 
 <div class="grid">
-<div class="card"><div class="symbol">♫</div><h3>Text to Speech</h3><p>Convert written text into speech.</p></div>
-<div class="card"><div class="symbol">◉</div><h3>Voice Studio</h3><p>Explore consent-based voice cloning.</p></div>
-<div class="card"><div class="symbol">♬</div><h3>Voice Library</h3><p>Explore available voice profiles.</p></div>
-<div class="card"><div class="symbol">▣</div><h3>My Projects</h3><p>Manage your audio projects.</p></div>
+<div class="card">
+<div class="symbol">♫</div>
+<h3>Text to Speech</h3>
+<p>Convert written text into speech.</p>
 </div>
+
+<div class="card">
+<div class="symbol">◉</div>
+<h3>Voice Studio</h3>
+<p>Explore consent-based voice cloning.</p>
+</div>
+
+<div class="card">
+<div class="symbol">♬</div>
+<h3>Voice Library</h3>
+<p>Explore available voice profiles.</p>
+</div>
+
+<div class="card">
+<div class="symbol">▣</div>
+<h3>My Projects</h3>
+<p>Manage your audio projects.</p>
+</div>
+</div>
+
 </section>
 
 <section class="page" id="tts">
+
 <h1>Text to Speech</h1>
 <p class="sub">Generate real AI speech with NexVoice AI.</p>
 
 <div class="panel">
 
 <label>Enter your text</label>
-<textarea id="textInput" maxlength="500" placeholder="Type something you want to convert into speech..."></textarea>
+
+<textarea
+ id="textInput"
+ maxlength="500"
+ placeholder="Type something you want to convert into speech..."
+></textarea>
+
 <small id="charCount">0 / 500 characters</small>
 
 <label>Select Language</label>
+
 <select id="language">
 <option value="en">English</option>
 <option value="hi">Hindi</option>
 </select>
 
 <label>Voice Model</label>
+
 <select id="voiceStyle">
 <option value="Natural">Natural</option>
 </select>
 
-<button class="primary" id="generateBtn" onclick="generateVoice()">Generate AI Voice</button>
+<button class="primary" id="generateBtn" onclick="generateVoice()">
+Generate AI Voice
+</button>
 
-<button class="secondary" onclick="speakText()">Browser Preview</button>
+<button class="secondary" onclick="speakText()">
+Browser Preview
+</button>
 
-<p class="notice" id="ttsStatus">Ready to generate AI voice.</p>
+<p class="notice" id="ttsStatus">
+Ready to generate AI voice.
+</p>
 
 <div id="audioSection" style="display:none">
+
 <h3 style="margin-top:20px">Generated Audio</h3>
+
 <audio id="audioPlayer" controls></audio>
-<a id="downloadLink" class="download" download="nexvoice_audio.wav">Download WAV Audio</a>
+
+<button
+ class="download"
+ id="downloadBtn"
+ onclick="downloadAudio()"
+>
+⬇ Download WAV Audio
+</button>
+
 </div>
 
-<div class="result" id="backendResult">Your generation status will appear here.</div>
+<div class="result" id="backendResult">
+Your generation status will appear here.
+</div>
 
-<p class="notice">Hindi model: Pratham Medium. English model: John Medium. Voice Style selection is currently a placeholder; the selected model determines the actual voice.</p>
+<p class="notice">
+Hindi: Pratham Medium.
+English: John Medium.
+Voice Style is currently a placeholder.
+</p>
 
 </div>
 </section>
 
 <section class="page" id="library">
+
 <h1>Voice Library</h1>
 <p class="sub">Available AI voice models</p>
+
 <div class="panel">
-<div class="voice"><div><b>Pratham</b><br><small>Hindi · Medium</small></div><span>♫</span></div>
-<div class="voice"><div><b>John</b><br><small>English · Medium</small></div><span>♫</span></div>
-<p class="notice">These are the two connected Piper voice models.</p>
+
+<div class="voice">
+<div><b>Pratham</b><br><small>Hindi · Medium</small></div>
+<span>♫</span>
+</div>
+
+<div class="voice">
+<div><b>John</b><br><small>English · Medium</small></div>
+<span>♫</span>
+</div>
+
+<p class="notice">
+These are the two connected Piper voice models.
+</p>
+
 </div>
 </section>
 
 <section class="page" id="clone">
+
 <h1>Voice Studio</h1>
 <p class="sub">Create your own authorized voice project.</p>
+
 <div class="panel">
 <div class="symbol">◉</div>
 <h3>My Voice Project</h3>
-<p class="sub">Use only your own voice or a voice you have explicit permission to use.</p>
+
+<p class="sub">
+Use only your own voice or a voice you have explicit permission to use.
+</p>
+
 <input type="text" placeholder="Project name">
+
 <label>Voice recording file</label>
 <input type="file" accept="audio/*">
-<button class="primary" onclick="document.getElementById('cloneStatus').innerText='Voice cloning backend is not connected yet.'">Create Project</button>
-<p class="notice" id="cloneStatus">Voice cloning is not connected yet.</p>
+
+<button class="primary" onclick="document.getElementById('cloneStatus').innerText='Voice cloning backend is not connected yet.'">
+Create Project
+</button>
+
+<p class="notice" id="cloneStatus">
+Voice cloning is not connected yet.
+</p>
 </div>
+
 </section>
 
 <section class="page" id="projects">
+
 <h1>My Projects</h1>
 <p class="sub">Your workspace</p>
+
 <div class="panel">
 <div class="symbol">▣</div>
-<h3>Generated audio</h3>
-<p class="sub">Download your generated WAV files from the Text to Speech page. Project history and cloud saving are not connected yet.</p>
+<h3>Generated Audio</h3>
+<p class="sub">
+Download your generated WAV files from Text to Speech.
+Project history and cloud saving are not connected yet.
+</p>
 </div>
+
 </section>
 
 <section class="page" id="settings">
+
 <h1>Settings</h1>
 <p class="sub">Customize your experience.</p>
+
 <div class="panel">
 <div class="voice"><b>App Name</b><span>NexVoice AI</span></div>
 <div class="voice"><b>Theme</b><span>Dark</span></div>
-<div class="voice"><b>Version</b><span>1.1</span></div>
+<div class="voice"><b>Version</b><span>1.2</span></div>
 <div class="voice"><b>Backend</b><span>Render API</span></div>
 </div>
+
 </section>
 
 </main>
@@ -192,145 +452,200 @@ audio{width:100%;margin-top:15px}
 </nav>
 
 <script>
+
 const API_URL = "https://nexvoice-ai.onrender.com";
 
 let currentAudioURL = null;
+let currentAudioBlob = null;
+let currentAudioLanguage = null;
 
 function showPage(id,button){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
 
-document.querySelectorAll('.sidebar button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
 
-if(button)button.classList.add('active');
+ document.getElementById(id).classList.add('active');
 
-window.scrollTo(0,0);
+ document.querySelectorAll('.sidebar button').forEach(b=>{
+  b.classList.remove('active');
+ });
+
+ if(button){
+  button.classList.add('active');
+ }
+
+ window.scrollTo(0,0);
 }
 
 document.getElementById('textInput').addEventListener('input',function(){
-document.getElementById('charCount').innerText=this.value.length+' / 500 characters';
+
+ document.getElementById('charCount').innerText =
+ this.value.length + ' / 500 characters';
+
 });
 
 function speakText(){
-const text=document.getElementById('textInput').value.trim();
-const status=document.getElementById('ttsStatus');
 
-if(!text){
-status.innerText='Please enter some text first.';
-return;
-}
+ const text=document.getElementById('textInput').value.trim();
+ const status=document.getElementById('ttsStatus');
 
-if(!('speechSynthesis' in window)){
-status.innerText='Browser preview is not supported.';
-return;
-}
+ if(!text){
+  status.innerText='Please enter some text first.';
+  return;
+ }
 
-speechSynthesis.cancel();
+ if(!('speechSynthesis' in window)){
+  status.innerText='Browser preview is not supported.';
+  return;
+ }
 
-const utterance=new SpeechSynthesisUtterance(text);
-const lang=document.getElementById('language').value;
+ speechSynthesis.cancel();
 
-utterance.lang=lang==='hi'?'hi-IN':'en-US';
+ const utterance=new SpeechSynthesisUtterance(text);
+ const language=document.getElementById('language').value;
 
-speechSynthesis.speak(utterance);
+ utterance.lang=language==='hi'?'hi-IN':'en-US';
 
-status.innerText='Playing browser preview. This is not the generated Piper AI voice.';
+ speechSynthesis.speak(utterance);
+
+ status.innerText='Playing browser preview. This is not Piper AI audio.';
+
 }
 
 async function generateVoice(){
 
-const text=document.getElementById('textInput').value.trim();
-const language=document.getElementById('language').value;
+ const text=document.getElementById('textInput').value.trim();
+ const language=document.getElementById('language').value;
 
-const status=document.getElementById('ttsStatus');
-const result=document.getElementById('backendResult');
-const button=document.getElementById('generateBtn');
+ const status=document.getElementById('ttsStatus');
+ const result=document.getElementById('backendResult');
+ const button=document.getElementById('generateBtn');
 
-const audioSection=document.getElementById('audioSection');
-const audioPlayer=document.getElementById('audioPlayer');
-const downloadLink=document.getElementById('downloadLink');
+ const audioSection=document.getElementById('audioSection');
+ const audioPlayer=document.getElementById('audioPlayer');
 
-if(!text){
-status.innerText='Please enter some text first.';
-return;
+ if(!text){
+  status.innerText='Please enter some text first.';
+  return;
+ }
+
+ if(text.length>500){
+  status.innerText='Maximum 500 characters allowed.';
+  return;
+ }
+
+ button.disabled=true;
+ button.innerText='Generating...';
+
+ status.innerText='Connecting to NexVoice AI...';
+ result.innerText='Generating your audio. Please wait.';
+
+ audioSection.style.display='none';
+
+ try{
+
+  const response=await fetch(API_URL+'/generate',{
+   method:'POST',
+   headers:{
+    'Content-Type':'application/json'
+   },
+   body:JSON.stringify({
+    text:text,
+    language:language
+   })
+  });
+
+  if(!response.ok){
+
+   let errorMessage='Audio generation failed.';
+
+   try{
+    const data=await response.json();
+    errorMessage=data.Message || data.Detail || data.message || errorMessage;
+   }catch(e){}
+
+   throw new Error(errorMessage);
+  }
+
+  const contentType=response.headers.get('content-type') || '';
+
+  if(!contentType.includes('audio/wav') &&
+     !contentType.includes('audio/x-wav')){
+   throw new Error('Backend did not return a WAV audio file.');
+  }
+
+  const audioBlob=await response.blob();
+
+  if(audioBlob.size===0){
+   throw new Error('Generated audio file is empty.');
+  }
+
+  if(currentAudioURL){
+   URL.revokeObjectURL(currentAudioURL);
+  }
+
+  currentAudioBlob=audioBlob;
+  currentAudioLanguage=language;
+
+  currentAudioURL=URL.createObjectURL(audioBlob);
+
+  audioPlayer.src=currentAudioURL;
+
+  audioSection.style.display='block';
+
+  status.innerText='AI Voice Generated Successfully!';
+
+  result.innerText=
+   'Success!\n'+
+   'Language: '+(language==='hi'?'Hindi':'English')+'\n'+
+   'Audio Size: '+(audioBlob.size/1024).toFixed(2)+' KB\n'+
+   'Format: WAV';
+
+ }catch(error){
+
+  status.innerText='Voice generation failed.';
+  result.innerText='Error: '+error.message;
+
+ }finally{
+
+  button.disabled=false;
+  button.innerText='Generate AI Voice';
+
+ }
+
 }
 
-if(text.length>500){
-status.innerText='Maximum 500 characters allowed.';
-return;
-}
+function downloadAudio(){
 
-button.disabled=true;
-button.innerText='Generating...';
+ if(!currentAudioBlob || !currentAudioURL){
 
-status.innerText='Connecting to NexVoice AI...';
-result.innerText='Generating your audio. Please wait.';
-audioSection.style.display='none';
+  document.getElementById('ttsStatus').innerText=
+   'Please generate audio first.';
 
-try{
+  return;
+ }
 
-const response=await fetch(API_URL+'/generate',{
-method:'POST',
-headers:{
-'Content-Type':'application/json'
-},
-body:JSON.stringify({
-text:text,
-language:language
-})
-});
+ const filename =
+  currentAudioLanguage==='hi'
+  ? 'nexvoice_hindi.wav'
+  : 'nexvoice_english.wav';
 
-if(!response.ok){
+ const link=document.createElement('a');
 
-let errorMessage='Audio generation failed.';
+ link.href=currentAudioURL;
+ link.download=filename;
+ link.style.display='none';
 
-try{
-const data=await response.json();
-errorMessage=data.Message || data.Detail || data.message || errorMessage;
-}catch(e){}
+ document.body.appendChild(link);
 
-throw new Error(errorMessage);
-}
+ link.click();
 
-const contentType=response.headers.get('content-type') || '';
+ document.body.removeChild(link);
 
-if(!contentType.includes('audio/wav') && !contentType.includes('audio/x-wav')){
-throw new Error('Backend did not return a WAV audio file.');
-}
-
-const audioBlob=await response.blob();
-
-if(audioBlob.size===0){
-throw new Error('Generated audio file is empty.');
-}
-
-if(currentAudioURL){
-URL.revokeObjectURL(currentAudioURL);
-}
-
-currentAudioURL=URL.createObjectURL(audioBlob);
-
-audioPlayer.src=currentAudioURL;
-downloadLink.href=currentAudioURL;
-
-downloadLink.download=language==='hi'?'nexvoice_hindi.wav':'nexvoice_english.wav';
-
-audioSection.style.display='block';
-
-status.innerText='AI Voice Generated Successfully!';
-result.innerText='Success!\nLanguage: '+(language==='hi'?'Hindi':'English')+'\nAudio Size: '+(audioBlob.size/1024).toFixed(2)+' KB\nFormat: WAV';
-
-}catch(error){
-
-status.innerText='Voice generation failed.';
-result.innerText='Error: '+error.message;
-
-}finally{
-
-button.disabled=false;
-button.innerText='Generate AI Voice';
-
-}
+ document.getElementById('ttsStatus').innerText=
+  'Download requested: '+filename+
+  '. Check your Downloads folder.';
 
 }
 
