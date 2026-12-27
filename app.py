@@ -40,13 +40,24 @@ MODEL_DIR = "/tmp/nexvoice_models"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
 VOICES = {
-    "hi": {
+    VOICES = {
+    "pratham": {
         "name": "Hindi Pratham",
+        "language": "hi",
         "model": "hi_IN-pratham-medium",
         "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/pratham/medium/hi_IN-pratham-medium"
     },
-    "en": {
+
+    "priyamvada": {
+        "name": "Hindi Priyamvada",
+        "language": "hi",
+        "model": "hi_IN-priyamvada-medium",
+        "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/hi/hi_IN/priyamvada/medium/hi_IN-priyamvada-medium"
+    },
+
+    "john": {
         "name": "English John",
+        "language": "en",
         "model": "en_US-john-medium",
         "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/john/medium/en_US-john-medium"
     }
@@ -57,9 +68,9 @@ loaded_voice = None
 loaded_model = None
 
 
-def download_model(language):
+def download_model(voice_id):
 
-    info = VOICES[language]
+    info = VOICES[voice_id]
     model_name = info["model"]
 
     model_path = os.path.join(
@@ -111,12 +122,11 @@ def download_model(language):
 
     return model_path
 
-
-def load_voice(language):
+def load_voice(voice_id):
 
     global loaded_voice, loaded_model
 
-    model_name = VOICES[language]["model"]
+    model_name = VOICES[voice_id]["model"]
 
     if loaded_model == model_name and loaded_voice is not None:
         return loaded_voice
@@ -126,7 +136,7 @@ def load_voice(language):
 
     gc.collect()
 
-    model_path = download_model(language)
+    model_path = download_model(voice_id)
 
     loaded_voice = PiperVoice.load(model_path)
     loaded_model = model_name
@@ -153,7 +163,20 @@ def health():
         "Status": "Healthy",
         "Timestamp": datetime.now().isoformat()
     })
-
+    @app.route("/voices", methods=["GET"])
+def get_voices():
+    return jsonify({
+        "AI": AI_NAME,
+        "Status": "Success",
+        "Voices": [
+            {
+                "id": voice_id,
+                "name": info["name"],
+                "language": info["language"]
+            }
+            for voice_id, info in VOICES.items()
+        ]
+    })
 
 @app.route("/text", methods=["POST"])
 def process_text():
@@ -183,7 +206,16 @@ def generate_audio():
     data = request.get_json(silent=True) or {}
 
     text = data.get("text", "")
-    language = data.get("language", "en")
+
+    voice_id = data.get("voice_id")
+
+    # पुराने Frontend के लिए compatibility
+    if not voice_id:
+        language = data.get("language", "en")
+        voice_id = {
+            "hi": "pratham",
+            "en": "john"
+        }.get(language)
 
     if not isinstance(text, str) or not text.strip():
 
@@ -199,18 +231,18 @@ def generate_audio():
             "Message": "Maximum 500 characters allowed"
         }), 400
 
-    if language not in VOICES:
+    if voice_id not in VOICES:
 
         return jsonify({
             "Status": "Error",
-            "Message": "Choose Hindi (hi) or English (en)"
+            "Message": "Voice not found"
         }), 400
 
     try:
 
         with voice_lock:
 
-            voice = load_voice(language)
+            voice = load_voice(voice_id)
 
             audio_buffer = io.BytesIO()
 
@@ -227,7 +259,7 @@ def generate_audio():
             audio_buffer,
             mimetype="audio/wav",
             as_attachment=True,
-            download_name="nexvoice_" + language + ".wav"
+            download_name="nexvoice_" + voice_id + ".wav"
         )
 
     except Exception as error:
@@ -240,7 +272,6 @@ def generate_audio():
             "Message": "AI Voice Generation Failed",
             "Detail": str(error)[:250]
         }), 500
-
 
 @app.route("/speech", methods=["POST"])
 def process_speech():
