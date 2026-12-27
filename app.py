@@ -16,6 +16,10 @@ import wave
 import threading
 import urllib.request
 
+# --------------------------------------------------
+# APP CONFIGURATION
+# --------------------------------------------------
+
 app = Flask(__name__)
 
 CORS(
@@ -38,6 +42,10 @@ MAX_TEXT_LENGTH = 500
 
 MODEL_DIR = "/tmp/nexvoice_models"
 os.makedirs(MODEL_DIR, exist_ok=True)
+
+# --------------------------------------------------
+# VOICE DATABASE
+# --------------------------------------------------
 
 VOICES = {
     "pratham": {
@@ -62,12 +70,23 @@ VOICES = {
     }
 }
 
+# --------------------------------------------------
+# VOICE MEMORY
+# --------------------------------------------------
+
 voice_lock = threading.RLock()
+
 loaded_voice = None
 loaded_model = None
 
+# --------------------------------------------------
+# DOWNLOAD VOICE MODEL
+# --------------------------------------------------
 
 def download_model(voice_id):
+
+    if voice_id not in VOICES:
+        raise ValueError("Voice not found")
 
     info = VOICES[voice_id]
     model_name = info["model"]
@@ -92,9 +111,12 @@ def download_model(voice_id):
         temporary = path + ".part"
 
         try:
+
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "NexVoice-AI"}
+                headers={
+                    "User-Agent": "NexVoice-AI"
+                }
             )
 
             with urllib.request.urlopen(
@@ -105,12 +127,19 @@ def download_model(voice_id):
                 with open(temporary, "wb") as output:
 
                     while True:
+
                         chunk = response.read(1024 * 1024)
 
                         if not chunk:
                             break
 
                         output.write(chunk)
+
+            if not os.path.exists(temporary):
+                raise RuntimeError("Model download failed")
+
+            if os.path.getsize(temporary) <= 100:
+                raise RuntimeError("Downloaded model file is invalid")
 
             os.replace(temporary, path)
 
@@ -120,6 +149,10 @@ def download_model(voice_id):
                 os.remove(temporary)
 
     return model_path
+
+# --------------------------------------------------
+# LOAD VOICE MODEL
+# --------------------------------------------------
 
 def load_voice(voice_id):
 
@@ -142,6 +175,9 @@ def load_voice(voice_id):
 
     return loaded_voice
 
+# --------------------------------------------------
+# HOME API
+# --------------------------------------------------
 
 @app.route("/", methods=["GET"])
 def home():
@@ -153,6 +189,9 @@ def home():
         "Project": "041"
     })
 
+# --------------------------------------------------
+# HEALTH API
+# --------------------------------------------------
 
 @app.route("/health", methods=["GET"])
 def health():
@@ -162,8 +201,14 @@ def health():
         "Status": "Healthy",
         "Timestamp": datetime.now().isoformat()
     })
-    @app.route("/voices", methods=["GET"])
+
+# --------------------------------------------------
+# VOICE LIST API
+# --------------------------------------------------
+
+@app.route("/voices", methods=["GET"])
 def get_voices():
+
     return jsonify({
         "AI": AI_NAME,
         "Status": "Success",
@@ -177,10 +222,15 @@ def get_voices():
         ]
     })
 
+# --------------------------------------------------
+# TEXT API
+# --------------------------------------------------
+
 @app.route("/text", methods=["POST"])
 def process_text():
 
     data = request.get_json(silent=True) or {}
+
     text = data.get("text", "")
 
     if not isinstance(text, str) or not text.strip():
@@ -198,6 +248,9 @@ def process_text():
         "Timestamp": datetime.now().isoformat()
     })
 
+# --------------------------------------------------
+# REAL AI TEXT TO SPEECH API
+# --------------------------------------------------
 
 @app.route("/generate", methods=["POST"])
 def generate_audio():
@@ -208,9 +261,11 @@ def generate_audio():
 
     voice_id = data.get("voice_id")
 
-    # पुराने Frontend के लिए compatibility
+    # Old frontend compatibility
     if not voice_id:
+
         language = data.get("language", "en")
+
         voice_id = {
             "hi": "pratham",
             "en": "john"
@@ -271,6 +326,10 @@ def generate_audio():
             "Message": "AI Voice Generation Failed",
             "Detail": str(error)[:250]
         }), 500
+
+# --------------------------------------------------
+# SPEECH AUDIO PROCESSING API
+# --------------------------------------------------
 
 @app.route("/speech", methods=["POST"])
 def process_speech():
@@ -365,6 +424,9 @@ def process_speech():
             "Message": "Invalid or unsupported WAV audio file"
         }), 400
 
+# --------------------------------------------------
+# SERVER START
+# --------------------------------------------------
 
 if __name__ == "__main__":
 
