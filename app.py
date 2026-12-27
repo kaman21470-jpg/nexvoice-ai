@@ -40,7 +40,6 @@ MODEL_DIR = "/tmp/nexvoice_models"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
 VOICES = {
-    VOICES = {
     "pratham": {
         "name": "Hindi Pratham",
         "language": "hi",
