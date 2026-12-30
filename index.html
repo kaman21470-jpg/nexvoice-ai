@@ -181,6 +181,32 @@ button,.btn,.nav-btn,.dash-card,.feature,.panel,.voice-card,.tab,.mobile-nav but
 </head>
 <body>
 <div id="loader"><div class="nv-mark">NV</div><div class="loader-wave"><i></i><i></i><i></i><i></i><i></i></div><p>Preparing your voice studio</p></div>
+ <script>
+(function () {
+    function openNexVoice() {
+        const loader = document.getElementById("loader");
+
+        if (loader) {
+            loader.style.display = "none";
+            loader.remove();
+        }
+
+        document.body.style.visibility = "visible";
+    }
+
+    document.body.style.visibility = "visible";
+
+    setTimeout(openNexVoice, 2500);
+
+    document.addEventListener("DOMContentLoaded", openNexVoice, {
+        once: true
+    });
+
+    window.addEventListener("load", openNexVoice, {
+        once: true
+    });
+})();
+ </script>
 
 <header class="topbar">
   <a class="brand" href="#" onclick="goLanding();return false"><span class="nv-mini">NV</span> NexVoice <span>AI</span></a>
